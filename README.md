@@ -18,6 +18,7 @@ LLM-powered JD understanding (Groq `gpt-oss-120b`) + hybrid CPU-only ranking (se
 
 ## Table of Contents
 
+- [Demo & Resources](#demo--resources)
 - [Overview](#overview)
 - [Quick Start (5-Step Web App)](#quick-start-5-step-web-app)
 - [Local CLI (for the Full 100K Pool)](#local-cli-for-the-full-100k-pool)
@@ -33,6 +34,15 @@ LLM-powered JD understanding (Groq `gpt-oss-120b`) + hybrid CPU-only ranking (se
 - [Genius-Level Design Choices](#genius-level-design-choices)
 - [Contributing](#contributing)
 - [License](#license)
+
+---
+
+## Demo & Resources
+
+- **Demo Video**: Check out the [TalentLens Demo Video](assets/Demo.mp4) showing the 5-step web app and ranking execution.
+- **Pitch Deck**: View the [TalentLens RedrobAI Presentation (PDF)](assets/TalentLens%20RedrobAI.pdf) for system details.
+- **Rank Results**: Download the generated shortlist and features in [Rank Results (Excel)](assets/Rank%20Results.xlsx) or the default CSV output.
+- **Full Candidate Dataset**: The 100K candidate pool is available compressed at [data/candidates.jsonl.zip](data/candidates.jsonl.zip).
 
 ---
 
