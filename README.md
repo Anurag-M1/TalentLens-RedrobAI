@@ -33,7 +33,7 @@ LLM-powered JD understanding (Groq `gpt-oss-120b`) + hybrid CPU-only ranking (se
 - [Stage 3 Reproduction (Docker)](#stage-3-reproduction-docker)
 - [Genius-Level Design Choices](#genius-level-design-choices)
 - [Contributing](#contributing)
-- [Deployment Guide (Vercel & Render)](#deployment-guide-vercel--render)
+- [Deployment Guide (Render)](#deployment-guide-render)
 - [License](#license)
 
 ---
@@ -489,11 +489,11 @@ bun run dev
 
 ---
 
-## Deployment Guide (Vercel & Render)
+## Deployment Guide (Render)
 
 TalentLens consists of a Next.js frontend and a Python-based ranking engine. Since the web app calls the Python script as a subprocess at ranking time, the hosting environment must have both Node.js and Python (with dependencies like PyTorch, NumPy, and SentenceTransformers) installed.
 
-### Option 1: Render (Recommended - Dockerized)
+### Render Deployment (Recommended - Dockerized)
 
 Render supports Docker deployments natively, which guarantees that all Python dependencies and Node.js are configured correctly in a single container.
 
@@ -507,17 +507,6 @@ Render supports Docker deployments natively, which guarantees that all Python de
    - `GROQ_API_KEY`: `your_groq_api_key`
    - `DATABASE_URL`: `file:./db/custom.db`
 6. Click **Deploy Web Service**. Render will build the container using the provided `Dockerfile` and serve it automatically.
-
----
-
-### Option 2: Vercel (Serverless Limitations)
-
-While Vercel is excellent for hosting Next.js, standard Vercel serverless functions run in a Node.js-only environment and **do not support executing Python subprocesses** out of the box.
-
-To host on Vercel:
-1. You must host the Next.js frontend on Vercel.
-2. Separate the Python ranking engine into a standalone FastAPI or Flask web service (hosted on Render, AWS, or GCP).
-3. Update [route.ts](src/app/api/run-ranker/route.ts) to send a POST request to your standalone Python API instead of spawning a local subprocess.
 
 ---
 
