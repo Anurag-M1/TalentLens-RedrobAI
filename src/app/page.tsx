@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { REDROB_JD } from '@/lib/recruit/jds';
+import * as XLSX from 'xlsx';
 
 type Stage = 1 | 1.5 | 2 | 3 | 4;
 
@@ -262,6 +263,39 @@ export default function Home() {
     window.document.body.removeChild(a);
     URL.revokeObjectURL(url);
     toast.success('Downloaded submission.csv');
+  }, [result]);
+
+  const handleDownloadXlsx = useCallback(() => {
+    if (!result?.csv) return;
+    try {
+      const rows = result.csv.split('\n').map(line => {
+        const row: string[] = [];
+        let inQuotes = false;
+        let currentValue = '';
+        for (let i = 0; i < line.length; i++) {
+          const char = line[i];
+          if (char === '"') {
+            inQuotes = !inQuotes;
+          } else if (char === ',' && !inQuotes) {
+            row.push(currentValue.trim());
+            currentValue = '';
+          } else {
+            currentValue += char;
+          }
+        }
+        row.push(currentValue.trim());
+        return row;
+      }).filter(row => row.length > 0 && row.some(cell => cell !== ''));
+
+      const worksheet = XLSX.utils.aoa_to_sheet(rows);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'Shortlist');
+      XLSX.writeFile(workbook, 'submission.xlsx');
+      toast.success('Downloaded submission.xlsx');
+    } catch (err) {
+      console.error(err);
+      toast.error('Failed to generate XLSX file');
+    }
   }, [result]);
 
   // ---- Reset ----
@@ -902,6 +936,10 @@ export default function Home() {
               <Button onClick={handleDownloadCsv} size="lg" className="h-12">
                 <Download className="w-4 h-4 mr-2" />
                 Download submission.csv
+              </Button>
+              <Button onClick={handleDownloadXlsx} size="lg" variant="secondary" className="h-12">
+                <Download className="w-4 h-4 mr-2" />
+                Download submission.xlsx
               </Button>
               <Button onClick={handleReset} size="lg" variant="outline" className="h-12">
                 <ArrowLeft className="w-4 h-4 mr-2" />
