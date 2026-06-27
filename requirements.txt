@@ -1,0 +1,26 @@
+# Redrob Intelligent Candidate Discovery & Ranking Challenge
+# Python dependencies for the ranker
+#
+# Install: pip install -r requirements.txt
+
+# Core data processing
+numpy>=1.24,<3.0
+
+# Embedding model (offline pre-computation + JD embedding at ranking time)
+# all-MiniLM-L6-v2 is 80MB, fast on CPU, 384-dim — good for 100K candidates
+sentence-transformers>=2.2,<6.0
+
+# PyTorch (CPU-only — required by sentence-transformers)
+# Install CPU-only version for reproducibility:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0
+
+# Optional: progress bar for pre-computation
+tqdm>=4.60
+
+# Optional: HTTP requests for llm_rerank.py (Groq Cloud)
+requests>=2.20
+
+# Note: NO LLM API client libraries are needed during the ranking step.
+# The 5-min CPU-only ranking constraint (Section 3) means rank.py must not
+# make any network calls. The optional llm_rerank.py is for offline use only.
