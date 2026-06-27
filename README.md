@@ -4,6 +4,8 @@
 
 **AI candidate ranking for the Redrob Intelligent Candidate Discovery & Ranking Challenge.**
 
+https://github.com/user-attachments/assets/256f8cde-b498-4f0d-9314-8e3e5ea18622
+
 LLM-powered JD understanding (Groq `gpt-oss-120b`) + hybrid CPU-only ranking (semantic embeddings + feature scoring + behavioral signals + 12-check honeypot detection). Rank any candidate pool against any JD, download a validator-ready `submission.csv`.
 
 [![Architecture](https://img.shields.io/badge/architecture-hybrid%20two--stage-blue)]()
